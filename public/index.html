@@ -1,0 +1,75 @@
+<!DOCTYPE html>                                                                                                                                                                    
+    <html lang="cs">                                                                                                                                                                   
+    <head>                                                                                                                                                                             
+    <meta charset="UTF-8">                                                                                                                                                             
+    <meta name="viewport" content="width=device-width, initial-scale=1">                                                                                                               
+    <title>Kolo štěstí</title>                                                                                                                                                         
+    <link rel="stylesheet" href="style.css">                                                                                                                                           
+    </head>                                                                                                                                                                            
+    <body>
+
+<div class="scene" aria-hidden="true">
+<div class="sun"></div>
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+<div class="hill hill-back"></div>
+<div class="hill hill-front"></div>
+<div class="pond"></div>
+<img class="capy l1" src="img/capy_spa.png" alt="" style="--x:6%;--y:27%;--w:120px;--f:1;--d:0s">
+<img class="capy l1" src="img/capy_melon.png" alt="" style="--x:30%;--y:30%;--w:105px;--f:-1;--d:1.2s">
+<img class="capy l1" src="img/capy_cowboy.png" alt="" style="--x:58%;--y:28%;--w:125px;--f:1;--d:2.1s">
+<img class="capy l1" src="img/capy_money.png" alt="" style="--x:84%;--y:29%;--w:115px;--f:-1;--d:0.6s">
+<img class="capy l2" src="img/capy_melon.png" alt="" style="--x:2%;--y:2%;--w:190px;--f:1;--d:1.7s">
+<img class="capy l2" src="img/capy_king.png" alt="" style="--x:22%;--y:0%;--w:170px;--f:-1;--d:0.3s">
+<img class="capy l2" src="img/capy_spa.png" alt="" style="--x:44%;--y:1%;--w:175px;--f:1;--d:2.5s">
+<img class="capy l2" src="img/capy_money.png" alt="" style="--x:66%;--y:0%;--w:185px;--f:-1;--d:1s">
+<img class="capy l2" src="img/capy_cowboy.png" alt="" style="--x:86%;--y:2%;--w:175px;--f:1;--d:2.9s">
+<img class="capy l1 sky" src="img/capy_king.png" alt="" style="--x:3%;--y:58%;--w:95px;--f:1;--d:0.8s">
+<img class="capy l1 sky" src="img/capy_cowboy.png" alt="" style="--x:92%;--y:62%;--w:95px;--f:-1;--d:1.9s">
+</div>                                                                                                                                                                             
+                                                                                                                                                                                       
+    <h1>🎡 Kolo štěstí</h1>                                                                                                                                                            
+                                                                                                                                                                                       
+    <!-- Přihlášení / registrace -->                                                                                                                                                   
+    <section id="auth-box" class="card">                                                                                                                                               
+    <h2>Přihlášení</h2>                                                                                                                                                                
+    <input id="username" placeholder="Uživatelské jméno" autocomplete="username">                                                                                                      
+    <input id="password" type="password" placeholder="Heslo" autocomplete="current-password">                                                                                          
+    <div class="row">                                                                                                                                                                  
+    <button id="btn-login">Přihlásit</button>                                                                                                                                          
+    <button id="btn-register" class="secondary">Registrovat</button>                                                                                                                   
+    </div>                                                                                                                                                                             
+    <p id="auth-error" class="error"></p>                                                                                                                                              
+    </section>                                                                                                                                                                         
+                                                                                                                                                                                       
+    <!-- Hra -->                                                                                                                                                                       
+    <section id="game-box" class="hidden">                                                                                                                                             
+    <div class="topbar">                                                                                                                                                               
+    <span>👤 <b id="user-name"></b></span>                                                                                                                                             
+    <span>💰 Coiny: <b id="balance">0</b></span>                                                                                                                                       
+    <button id="btn-logout" class="secondary">Odhlásit</button>                                                                                                                        
+    </div>                                                                                                                                                                             
+                                                                                                                                                                                       
+    <div class="card wheel-card">
+<img id="mascot" class="mascot" src="img/idle.jpg" alt="Kapybara">                                                                                                                                                      
+    <div class="pointer">▼</div>                                                                                                                                                       
+    <canvas id="wheel" width="360" height="360"></canvas>                                                                                                                              
+    <button id="btn-spin">Zatočit (<span id="cost">10</span> coinů)</button>                                                                                                           
+    <p id="result" class="result"></p>                                                                                                                                                 
+    </div>                                                                                                                                                                             
+                                                                                                                                                                                       
+    <div class="card">                                                                                                                                                                 
+    <h2>Historie zatočení</h2>                                                                                                                                                         
+    <table>                                                                                                                                                                            
+    <thead>                                                                                                                                                                            
+    <tr><th>Čas</th><th>Cena</th><th>Výhra</th><th>Segment</th></tr>                                                                                                                   
+    </thead>                                                                                                                                                                           
+    <tbody id="history"></tbody>                                                                                                                                                       
+    </table>                                                                                                                                                                           
+    </div>                                                                                                                                                                             
+    </section>                                                                                                                                                                         
+                                                                                                                                                                                       
+    <script src="app.js"></script>                                                                                                                                                     
+    </body>                                                                                                                                                                            
+    </html>                 

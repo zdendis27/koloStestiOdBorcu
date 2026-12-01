@@ -1,0 +1,217 @@
+* { box-sizing: border-box; }
+
+:root {
+  --outline: #4a2c12;
+  --cream: #fff6dc;
+  --orange: #ff9f1c;
+  --green: #5fc86b;
+}
+
+body {
+  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  color: var(--outline);
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(#7fd3ff 0%, #c8f0ff 55%, #fff3c4 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 48px;
+  margin: 10px 0 20px;
+  color: #fff;
+  -webkit-text-stroke: 2px var(--outline);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--outline);
+  letter-spacing: 1px;
+}
+
+h2 { margin-top: 0; }
+
+.card {
+  background: var(--cream);
+  border: 4px solid var(--outline);
+  border-radius: 24px;
+  box-shadow: 6px 6px 0 var(--outline);
+  padding: 20px;
+  max-width: 480px;
+  margin: 18px auto;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border: 3px solid var(--outline);
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  background: #fff;
+  color: var(--outline);
+}
+
+input:focus { outline: none; background: #fffbe8; box-shadow: 0 0 0 3px var(--orange); }
+
+button {
+  padding: 12px 22px;
+  border: 3px solid var(--outline);
+  border-radius: 16px;
+  background: var(--orange);
+  color: var(--outline);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--outline);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+button:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--outline); }
+button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--outline); }
+button.secondary { background: #8fd3ff; }
+button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: 0 5px 0 var(--outline); }
+
+.row { display: flex; gap: 12px; justify-content: center; margin-top: 10px; }
+
+.hidden { display: none; }
+.error { color: #d62828; font-weight: bold; min-height: 1.2em; margin-bottom: 0; }
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--cream);
+  border: 4px solid var(--outline);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--outline);
+  padding: 10px 16px;
+}
+
+.topbar button { padding: 6px 14px; font-size: 14px; }
+
+.wheel-card { position: relative; }
+.pointer {
+  font-size: 40px;
+  color: #e63946;
+  line-height: 1;
+  margin-bottom: -14px;
+  position: relative;
+  z-index: 2;
+  -webkit-text-stroke: 2px var(--outline);
+  text-shadow: 0 3px 0 var(--outline);
+}
+#wheel { max-width: 100%; filter: drop-shadow(5px 5px 0 var(--outline)); }
+#btn-spin { display: block; margin: 22px auto 0; background: var(--green); font-size: 20px; }
+.result { font-size: 22px; font-weight: bold; min-height: 1.4em; margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; }
+th { background: #ffd98a; }
+th, td { padding: 8px 6px; border-bottom: 2px dashed #c9a46a; font-size: 14px; }
+tbody tr:nth-child(even) { background: #fff0c4; }
+
+/* ---------- Maskot kapybara (mění se podle stavu) ---------- */
+.mascot {
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  border: 4px solid var(--outline);
+  border-radius: 24px;
+  box-shadow: 6px 6px 0 var(--outline);
+  display: block;
+  margin: 0 auto 14px;
+  background: var(--cream);
+}
+
+.mascot.bounce { animation: bounce 0.6s ease-in-out 3; }
+.mascot.shake { animation: shake 0.15s linear infinite; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-22px) rotate(-4deg); }
+  60% { transform: translateY(0) rotate(4deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+
+/* ---------- Scéna v pozadí ---------- */
+.scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+h1, section, .topbar { position: relative; z-index: 1; }
+
+.sun {
+  position: absolute; right: 8%; top: 6%;
+  width: 110px; height: 110px; border-radius: 50%;
+  background: #ffd93d; border: 4px solid var(--outline);
+  box-shadow: 0 0 0 14px rgba(255, 217, 61, 0.35);
+  animation: pulse 5s ease-in-out infinite;
+}
+
+.cloud {
+  position: absolute; width: 150px; height: 50px;
+  background: #fff; border: 4px solid var(--outline); border-radius: 50px;
+  animation: cloudmove 60s linear infinite;
+}
+.cloud::before, .cloud::after {
+  content: ""; position: absolute; background: #fff;
+  border: 4px solid var(--outline); border-radius: 50%;
+}
+.cloud::before { width: 60px; height: 60px; top: -32px; left: 22px; border-bottom-color: #fff; }
+.cloud::after  { width: 46px; height: 46px; top: -22px; left: 74px; border-bottom-color: #fff; }
+.cloud.c1 { top: 10%; left: -200px; }
+.cloud.c2 { top: 22%; left: -200px; animation-duration: 90s; animation-delay: -35s; transform: scale(0.8); }
+.cloud.c3 { top: 4%;  left: -200px; animation-duration: 75s; animation-delay: -60s; transform: scale(0.65); }
+
+.hill {
+  position: absolute; left: -10%; width: 120%;
+  border: 4px solid var(--outline); border-bottom: none;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.hill-back  { bottom: 0; height: 38%; background: #8fdc7a; }
+.hill-front { bottom: 0; height: 17%; background: #5fc86b; left: -20%; width: 140%; }
+
+.pond {
+  position: absolute; left: 36%; bottom: 3%; width: 28%; height: 5%;
+  background: #7fd3ff; border: 4px solid var(--outline); border-radius: 50%;
+  opacity: 0.0;
+}
+
+.capy {
+  position: absolute;
+  left: var(--x); bottom: var(--y);
+  width: var(--w);
+  height: auto;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 4px 0 rgba(74, 44, 18, 0.35));
+  animation: wiggle 3.2s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+.capy.l1 { z-index: 1; }
+.capy.l2 { z-index: 2; }
+.capy.sky { animation: hop 2.6s ease-in-out infinite; animation-delay: var(--d); }
+
+@keyframes wiggle {
+  0%, 100% { transform: scaleX(var(--f)) rotate(-2deg); }
+  50% { transform: scaleX(var(--f)) translateY(-8px) rotate(2deg); }
+}
+@keyframes hop {
+  0%, 100% { transform: scaleX(var(--f)) translateY(0) rotate(-5deg); }
+  50% { transform: scaleX(var(--f)) translateY(-30px) rotate(5deg); }
+}
+@keyframes cloudmove { to { transform: translateX(calc(100vw + 400px)); } }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+
+@media (max-width: 800px) {
+  .capy.sky, .sun { display: none; }
+  .capy { width: calc(var(--w) * 0.6); }
+}

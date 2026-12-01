@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="420" viewBox="0 0 420 420">
+  <defs>
+    <g id="capy" stroke="#4a2c12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="28" y="52" width="12" height="16" rx="5" fill="#8a5a2e"/>
+      <rect x="50" y="54" width="12" height="14" rx="5" fill="#8a5a2e"/>
+      <rect x="76" y="54" width="12" height="14" rx="5" fill="#8a5a2e"/>
+      <ellipse cx="60" cy="40" rx="46" ry="24" fill="#b07a42"/>
+      <ellipse cx="60" cy="48" rx="30" ry="11" fill="#c99560" stroke="none"/>
+      <path d="M90 20 Q104 8 118 22 L122 40 Q122 50 110 50 L94 48 Q86 44 88 30 Z" fill="#b98150"/>
+      <ellipse cx="96" cy="19" rx="4" ry="5" fill="#8a5a2e"/>
+      <ellipse cx="117" cy="35" rx="6" ry="7" fill="#8a5a2e" stroke="none"/>
+      <ellipse cx="119" cy="30" rx="3" ry="2.5" fill="#3b2412" stroke="none"/>
+      <circle cx="106" cy="27" r="3" fill="#222" stroke="none"/>
+      <circle cx="107" cy="26" r="1" fill="#fff" stroke="none"/>
+      <path d="M110 42 Q115 45 119 42" fill="none" stroke-width="2"/>
+    </g>
+  </defs>
+  <use xlink:href="#capy" transform="translate(10 20)"/>
+  <use xlink:href="#capy" transform="translate(300 10) scale(-0.9 0.9) translate(-120 0)"/>
+  <use xlink:href="#capy" transform="translate(230 200) scale(0.75) rotate(-8 60 40)"/>
+  <use xlink:href="#capy" transform="translate(80 270) scale(-1 1) translate(-120 0)"/>
+  <use xlink:href="#capy" transform="translate(320 330) scale(0.6)"/>
+  <text x="170" y="120" font-size="26">🍊</text>
+  <text x="20" y="190" font-size="22">🌿</text>
+  <text x="360" y="150" font-size="22">🌿</text>
+  <text x="190" y="380" font-size="24">🍉</text>
+</svg>
