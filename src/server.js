@@ -4,23 +4,31 @@ const path = require('path');
 require('./db');
 
 const app = express();
-app.use(express.json());
 const session = require('express-session');
 const { router: authRouter } = require('./auth');
 const { router: spinRouter } = require('./spin');
+const { router: shopRouter } = require('./shop');
 
 app.use(session({
-    secret: process.env.SESSION_SECRET,
+    secret: process.env.SESSION_SECRET || 'development-only-session-secret',
     resave: false,
     saveUninitialized: false,
     cookie: { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 24 }
 }));
 
+app.use('/api/webhooks/payment', express.raw({ type: 'application/json', limit: '32kb' }));
+app.use(express.json({ limit: '32kb' }));
 app.use('/api', authRouter);
 app.use('/api', spinRouter);
+app.use('/api', shopRouter);
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server běží na http://localhost:${PORT}`));
+function startServer(port = process.env.PORT || 3000) {
+  return app.listen(port, () => console.log(`Server běží na http://localhost:${port}`));
+}
+
+if (require.main === module) startServer();
+
+module.exports = { app, startServer };

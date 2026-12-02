@@ -110,6 +110,11 @@ button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shado
 #wheel { max-width: 100%; filter: drop-shadow(5px 5px 0 var(--outline)); }
 #btn-spin { display: block; margin: 22px auto 0; background: var(--green); font-size: 20px; }
 .result { font-size: 22px; font-weight: bold; min-height: 1.4em; margin-bottom: 0; }
+.shop-offer { display: flex; flex-direction: column; gap: 14px; align-items: center; margin: 20px 0; }
+.shop-link { position: fixed; z-index: 10; top: 18px; right: 18px; margin: 0; font-size: 18px; font-weight: bold; }
+.shop-link a { display: inline-block; padding: 10px 16px; color: var(--outline); background: var(--orange); border: 3px solid var(--outline); border-radius: 16px; box-shadow: 0 5px 0 var(--outline); text-decoration: none; }
+.shop-link a:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--outline); }
+@media (max-width: 600px) { .shop-link { top: 10px; right: 10px; font-size: 14px; } }
 
 table { width: 100%; border-collapse: collapse; }
 th { background: #ffd98a; }

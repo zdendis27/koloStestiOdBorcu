@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="cs">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obchod s coiny</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <h1>Obchod s coiny</h1>
+  <main class="card">
+    <p>Aktuální zůstatek: <b id="balance">—</b> coinů</p>
+    <div class="shop-offer"><strong>100 coinů za 50 Kč</strong><button id="purchase">Zahájit simulovanou platbu</button></div>
+    <p id="status" class="result"></p>
+    <h2>Moje objednávky</h2>
+    <table><thead><tr><th>ID</th><th>Částka</th><th>Stav</th></tr></thead><tbody id="orders"></tbody></table>
+    <p><a href="/">Zpět ke kolu štěstí</a></p>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    async function api(url, options) {
+      const response = await fetch(url, options);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Chyba serveru');
+      return data;
+    }
+    async function refresh() {
+      const user = await api('/api/me'); $('balance').textContent = user.balance;
+      const orders = await api('/api/shop/orders');
+      $('orders').innerHTML = orders.map((o) => `<tr><td>${o.order_id}</td><td>${o.amount} ${o.currency}</td><td>${o.status}</td></tr>`).join('');
+      const orderId = new URLSearchParams(location.search).get('order');
+      if (orderId) {
+        const order = await api('/api/shop/orders/' + encodeURIComponent(orderId));
+        $('status').textContent = 'Objednávka: ' + order.status;
+        if (order.status === 'PENDING') setTimeout(refresh, 3000);
+      }
+    }
+    $('purchase').onclick = async () => {
+      $('purchase').disabled = true;
+      try { const result = await api('/api/shop/purchase', { method: 'POST' }); location.href = result.payment_url; }
+      catch (error) { $('status').textContent = error.message; await refresh().catch(() => {}); }
+      finally { $('purchase').disabled = false; }
+    };
+    refresh().catch((error) => { $('status').textContent = error.message; });
+  </script>
+</body>
+</html>
