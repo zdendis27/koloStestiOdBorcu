@@ -1,7 +1,7 @@
 const Database = require('better-sqlite3');                                         
 const path = require('path');                                                       
                                                                                         
-const db = new Database(path.join(__dirname, '..', 'kolo.db'));                     
+const db = new Database(process.env.DB_FILE || path.join(__dirname, '..', 'kolo.db'));
 db.pragma('journal_mode = WAL');                                                    
 db.pragma('foreign_keys = ON');                                                     
                                                                                         
@@ -35,6 +35,11 @@ transaction_id TEXT,
 created_at     TEXT NOT NULL DEFAULT (datetime('now')),                           
 paid_at        TEXT                                                               
 );                                                                                  
-`);                                                                                 
+`);
+
+db.exec(`
+CREATE INDEX IF NOT EXISTS idx_orders_user_created ON orders (user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_orders_transaction ON orders (transaction_id);
+`);
                                                                                         
 module.exports = db;
