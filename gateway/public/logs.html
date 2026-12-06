@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Log webhooků</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f0f0f0; }
+  code { font-size: 12px; word-break: break-all; }
+  .ok { background: #d4f8d4; } .fail { background: #f8d4d4; }
+</style>
+</head>
+<body>
+<h1>Log odeslaných webhooků</h1>
+<table>
+  <thead><tr><th>Čas</th><th>Transakce</th><th>Objednávka</th><th>Pokus</th><th>HTTP</th><th>Výsledek</th><th>Payload</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script>
+async function load() {
+  try {
+    const logs = await (await fetch('/api/webhook-logs')).json();
+    const tbody = document.getElementById('rows');
+    tbody.innerHTML = '';
+    for (const l of logs) {
+      const tr = tbody.insertRow();
+      tr.className = l.result === 'OK' ? 'ok' : 'fail';
+      [l.sent_at, l.transaction_id, l.order_id, l.attempt, l.status_code ?? '—', l.result]
+        .forEach(v => { tr.insertCell().textContent = v; });
+      const code = document.createElement('code');
+      code.textContent = l.payload;
+      tr.insertCell().appendChild(code);
+    }
+  } catch (e) { console.error(e); }
+}
+load(); setInterval(load, 2000);
+</script>
+</body>
+</html>
