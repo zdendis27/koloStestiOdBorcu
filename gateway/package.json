@@ -1,10 +1,11 @@
 {
   "name": "platebni-brana-b2-webhooky",
   "version": "1.1.0",
-  "description": "Skupina B2 - odesilani podepsanych webhooku, retry a zivy log",
+  "description": "Simulovana platebni brana (skupina B): B1 transakce + platebni UI, B2 podepsane webhooky, retry a zivy log",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "dev": "nodemon server.js",
     "stub": "node dev/stub-gateway.js",
     "mock": "node mock-receiver.js",
     "test": "node test.js"
@@ -13,5 +14,8 @@
     "better-sqlite3": "^13.2.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }
