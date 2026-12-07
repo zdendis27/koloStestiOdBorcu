@@ -6,7 +6,6 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "stub": "node dev/stub-gateway.js",
     "mock": "node mock-receiver.js",
     "test": "node test.js"
   },

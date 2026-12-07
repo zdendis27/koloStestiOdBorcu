@@ -21,7 +21,8 @@ app.use(express.json({ limit: '32kb' }));
 app.use('/api', authRouter);
 app.use('/api', spinRouter);
 app.use('/api', shopRouter);
-app.use(express.static(path.join(__dirname, '..', 'public')));
+// extensions: '/shop' -> public/shop.html (return_url z brány vede na /shop)
+app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 

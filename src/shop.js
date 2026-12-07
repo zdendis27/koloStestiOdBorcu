@@ -10,6 +10,9 @@ const CURRENCY = 'CZK';
 const gatewayUrl = process.env.PAYMENT_GATEWAY_URL || 'http://localhost:4000';
 const appUrl = process.env.APP_URL || 'http://localhost:3000';
 const webhookSecret = process.env.WEBHOOK_SECRET || 'development-webhook-secret';
+if (!process.env.WEBHOOK_SECRET) {
+  console.warn('VAROVÁNÍ: WEBHOOK_SECRET není v .env – webhooky z brány nebudou mít platný podpis (401).');
+}
 
 function newOrderId() { return `ord_${crypto.randomUUID()}`; }
 

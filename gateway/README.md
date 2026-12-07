@@ -38,4 +38,4 @@ nastavit na `http://localhost:3001/api/webhooks/payment`.
 ## Soubory
 `server.js` (B1: API + platební UI, log API) · `store.js` (B1: transakce v paměti) ·
 `webhook.js` (B2) · `db.js` (tabulka webhook_logs) · `public/logs.html` ·
-`mock-receiver.js` (falešné Kolo štěstí) · `dev/stub-gateway.js` (původní náhrada B1 pro test B2, už není potřeba)
+`mock-receiver.js` (falešné Kolo štěstí)
