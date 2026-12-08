@@ -28,7 +28,7 @@ cp .env.example .env
 npm start
 ```
 
-Na Windows použij místo `cp` příkaz `copy`.
+Na Windows použij místo `cp` příkaz `copy`. Při vývoji můžeš v obou složkách místo `npm start` spustit `npm run dev`, které server po každé změně kódu restartuje.
 
 > **`WEBHOOK_SECRET` musí být v `./.env` i v `gateway/.env` stejný.** Jinak Kolo odmítne webhook s chybou 401 a coiny se nepřipíšou.
 
